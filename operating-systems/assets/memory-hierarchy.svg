@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="900" height="500" rx="18" fill="#0f0f10"/>
+  <text x="450" y="44" text-anchor="middle" fill="#f5f5f7" font-size="22" font-weight="600">The Memory Hierarchy</text>
+  <text x="450" y="68" text-anchor="middle" fill="#8e8e93" font-size="13">Faster = smaller = more expensive. If 1 ns were 1 second…</text>
+
+  <g text-anchor="middle" font-size="14" font-weight="600">
+    <polygon points="250,95 310,95 330,145 230,145" fill="#0a84ff"/>
+    <text x="280" y="126" fill="#fff">Registers</text>
+    <polygon points="230,152 330,152 352,202 208,202" fill="#3a8ef0"/>
+    <text x="280" y="183" fill="#fff">L1</text>
+    <polygon points="208,209 352,209 374,259 186,259" fill="#5a5a5e"/>
+    <text x="280" y="240" fill="#fff">L2</text>
+    <polygon points="186,266 374,266 396,316 164,316" fill="#636366"/>
+    <text x="280" y="297" fill="#fff">L3</text>
+    <polygon points="164,323 396,323 418,373 142,373" fill="#aeaeb2"/>
+    <text x="280" y="354" fill="#0f0f10">RAM</text>
+    <polygon points="142,380 418,380 440,430 120,430" fill="#e5e5ea"/>
+    <text x="280" y="411" fill="#0f0f10">SSD / Disk</text>
+  </g>
+
+  <g font-size="13" fill="#d1d1d6">
+    <text x="470" y="105" fill="#8e8e93" font-size="11" letter-spacing="1.5">SIZE</text>
+    <text x="580" y="105" fill="#8e8e93" font-size="11" letter-spacing="1.5">LATENCY</text>
+    <text x="690" y="105" fill="#8e8e93" font-size="11" letter-spacing="1.5">HUMAN SCALE</text>
+
+    <text x="470" y="126">~1 KB</text><text x="580" y="126">~0.3 ns</text><text x="690" y="126">a heartbeat</text>
+    <text x="470" y="183">~64 KB/core</text><text x="580" y="183">~1 ns</text><text x="690" y="183">1 second</text>
+    <text x="470" y="240">~1–2 MB/core</text><text x="580" y="240">~4 ns</text><text x="690" y="240">4 seconds</text>
+    <text x="470" y="297">~8–64 MB</text><text x="580" y="297">~12 ns</text><text x="690" y="297">12 seconds</text>
+    <text x="470" y="354">8–128 GB</text><text x="580" y="354">~100 ns</text><text x="690" y="354">~2 minutes</text>
+    <text x="470" y="411">0.5–4 TB</text><text x="580" y="411">~50–100 µs</text><text x="690" y="411">~1 day</text>
+  </g>
+  <text x="450" y="472" text-anchor="middle" fill="#8e8e93" font-size="12">Approximate, modern desktop CPU + NVMe SSD. A spinning HDD seek (~5–10 ms) ≈ 2–4 months.</text>
+</svg>

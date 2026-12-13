@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="900" height="520" rx="18" fill="#0f0f10"/>
+  <text x="450" y="44" text-anchor="middle" fill="#f5f5f7" font-size="22" font-weight="600">Inside a CPU: Cores, Threads &amp; Caches</text>
+  <text x="450" y="68" text-anchor="middle" fill="#8e8e93" font-size="13">4-core / 8-thread chip · private L1 + L2 per core · L3 shared by all</text>
+
+  <rect x="30" y="88" width="840" height="300" rx="16" fill="#161618" stroke="#3a3a3c"/>
+  <text x="50" y="112" fill="#8e8e93" font-size="12" letter-spacing="2">CPU PACKAGE</text>
+
+  <g font-size="13" text-anchor="middle">
+    <!-- core template x4 -->
+    <g transform="translate(50,124)">
+      <rect width="190" height="166" rx="12" fill="#242426"/>
+      <text x="95" y="24" fill="#f5f5f7" font-weight="600">Core 0</text>
+      <rect x="14" y="36" width="76" height="34" rx="8" fill="#0a84ff" opacity="0.9"/><text x="52" y="58" fill="#fff" font-size="12">HW thr 0</text>
+      <rect x="100" y="36" width="76" height="34" rx="8" fill="#0a84ff" opacity="0.55"/><text x="138" y="58" fill="#fff" font-size="12">HW thr 1</text>
+      <rect x="14" y="80" width="162" height="30" rx="8" fill="#3a3a3c"/><text x="95" y="100" fill="#f5f5f7" font-size="12">L1  ·  ~64 KB  ·  ~1 ns</text>
+      <rect x="14" y="118" width="162" height="34" rx="8" fill="#48484a"/><text x="95" y="140" fill="#f5f5f7" font-size="12">L2  ·  ~1–2 MB  ·  ~4 ns</text>
+    </g>
+    <g transform="translate(255,124)">
+      <rect width="190" height="166" rx="12" fill="#242426"/>
+      <text x="95" y="24" fill="#f5f5f7" font-weight="600">Core 1</text>
+      <rect x="14" y="36" width="76" height="34" rx="8" fill="#0a84ff" opacity="0.9"/><text x="52" y="58" fill="#fff" font-size="12">HW thr 2</text>
+      <rect x="100" y="36" width="76" height="34" rx="8" fill="#0a84ff" opacity="0.55"/><text x="138" y="58" fill="#fff" font-size="12">HW thr 3</text>
+      <rect x="14" y="80" width="162" height="30" rx="8" fill="#3a3a3c"/><text x="95" y="100" fill="#f5f5f7" font-size="12">L1</text>
+      <rect x="14" y="118" width="162" height="34" rx="8" fill="#48484a"/><text x="95" y="140" fill="#f5f5f7" font-size="12">L2</text>
+    </g>
+    <g transform="translate(460,124)">
+      <rect width="190" height="166" rx="12" fill="#242426"/>
+      <text x="95" y="24" fill="#f5f5f7" font-weight="600">Core 2</text>
+      <rect x="14" y="36" width="76" height="34" rx="8" fill="#0a84ff" opacity="0.9"/><text x="52" y="58" fill="#fff" font-size="12">HW thr 4</text>
+      <rect x="100" y="36" width="76" height="34" rx="8" fill="#0a84ff" opacity="0.55"/><text x="138" y="58" fill="#fff" font-size="12">HW thr 5</text>
+      <rect x="14" y="80" width="162" height="30" rx="8" fill="#3a3a3c"/><text x="95" y="100" fill="#f5f5f7" font-size="12">L1</text>
+      <rect x="14" y="118" width="162" height="34" rx="8" fill="#48484a"/><text x="95" y="140" fill="#f5f5f7" font-size="12">L2</text>
+    </g>
+    <g transform="translate(665,124)">
+      <rect width="190" height="166" rx="12" fill="#242426"/>
+      <text x="95" y="24" fill="#f5f5f7" font-weight="600">Core 3</text>
+      <rect x="14" y="36" width="76" height="34" rx="8" fill="#0a84ff" opacity="0.9"/><text x="52" y="58" fill="#fff" font-size="12">HW thr 6</text>
+      <rect x="100" y="36" width="76" height="34" rx="8" fill="#0a84ff" opacity="0.55"/><text x="138" y="58" fill="#fff" font-size="12">HW thr 7</text>
+      <rect x="14" y="80" width="162" height="30" rx="8" fill="#3a3a3c"/><text x="95" y="100" fill="#f5f5f7" font-size="12">L1</text>
+      <rect x="14" y="118" width="162" height="34" rx="8" fill="#48484a"/><text x="95" y="140" fill="#f5f5f7" font-size="12">L2</text>
+    </g>
+
+    <rect x="50" y="304" width="805" height="38" rx="10" fill="#636366"/>
+    <text x="452" y="328" fill="#fff" font-size="13" font-weight="600">Shared L3 Cache  ·  ~8–64 MB  ·  ~10–15 ns</text>
+    <rect x="300" y="350" width="305" height="28" rx="8" fill="#2c2c2e"/>
+    <text x="452" y="369" fill="#d1d1d6" font-size="12">Memory Controller</text>
+  </g>
+
+  <line x1="452" y1="388" x2="452" y2="414" stroke="#8e8e93" stroke-width="2"/>
+  <rect x="200" y="414" width="505" height="46" rx="12" fill="#f5f5f7"/>
+  <text x="452" y="443" text-anchor="middle" fill="#0f0f10" font-size="14" font-weight="600">RAM (DRAM)  ·  8–128 GB  ·  ~80–100 ns</text>
+  <text x="450" y="494" text-anchor="middle" fill="#8e8e93" font-size="12">Two hardware threads share ONE core's execution units → hyperthreading ≈ +15–30%, not 2×</text>
+</svg>
