@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="900" height="520" rx="18" fill="#0f0f10"/>
+  <text x="450" y="44" text-anchor="middle" fill="#f5f5f7" font-size="22" font-weight="600">HTTP/1.1 → HTTP/2 → HTTP/3</text>
+  <text x="450" y="68" text-anchor="middle" fill="#8e8e93" font-size="13">Each version attacks head-of-line blocking: one slow item holding up everything behind it</text>
+
+  <!-- column template -->
+  <g font-size="13" text-anchor="middle">
+    <!-- HTTP/1.1 -->
+    <rect x="30" y="90" width="270" height="330" rx="14" fill="#161618" stroke="#3a3a3c"/>
+    <text x="165" y="118" fill="#f5f5f7" font-size="16" font-weight="600">HTTP/1.1</text>
+    <text x="165" y="138" fill="#8e8e93" font-size="11">text · 1 request at a time per connection</text>
+    <g font-size="11">
+      <text x="60" y="170" fill="#8e8e93" text-anchor="start">conn 1</text>
+      <rect x="105" y="158" width="60" height="18" rx="4" fill="#ff453a"/><text x="135" y="171" fill="#fff">A (slow)</text>
+      <rect x="168" y="158" width="36" height="18" rx="4" fill="#48484a"/><text x="186" y="171" fill="#fff">B</text>
+      <rect x="207" y="158" width="36" height="18" rx="4" fill="#48484a"/><text x="225" y="171" fill="#fff">C</text>
+      <text x="60" y="200" fill="#8e8e93" text-anchor="start">conn 2</text>
+      <rect x="105" y="188" width="36" height="18" rx="4" fill="#48484a"/><text x="123" y="201" fill="#fff">D</text>
+      <rect x="144" y="188" width="36" height="18" rx="4" fill="#48484a"/><text x="162" y="201" fill="#fff">E</text>
+      <text x="60" y="230" fill="#8e8e93" text-anchor="start">… ×6</text>
+    </g>
+    <rect x="50" y="250" width="230" height="30" rx="8" fill="#242426"/><text x="165" y="270" fill="#d1d1d6" font-size="12">TCP + TLS</text>
+    <g font-size="12" fill="#d1d1d6" text-anchor="start">
+      <text x="50" y="312">✗ B, C wait for slow A</text>
+      <text x="50" y="334">✗ Browsers open ~6 TCP</text>
+      <text x="66" y="352">connections per host</text>
+      <text x="50" y="374">✗ Repeated headers</text>
+    </g>
+
+    <!-- HTTP/2 -->
+    <rect x="315" y="90" width="270" height="330" rx="14" fill="#161618" stroke="#3a3a3c"/>
+    <text x="450" y="118" fill="#f5f5f7" font-size="16" font-weight="600">HTTP/2</text>
+    <text x="450" y="138" fill="#8e8e93" font-size="11">binary · many streams on 1 connection</text>
+    <g font-size="11">
+      <text x="345" y="170" fill="#8e8e93" text-anchor="start">1 conn</text>
+      <rect x="390" y="158" width="22" height="18" rx="4" fill="#0a84ff"/><text x="401" y="171" fill="#fff">A</text>
+      <rect x="415" y="158" width="22" height="18" rx="4" fill="#5e5ce6"/><text x="426" y="171" fill="#fff">B</text>
+      <rect x="440" y="158" width="22" height="18" rx="4" fill="#0a84ff"/><text x="451" y="171" fill="#fff">A</text>
+      <rect x="465" y="158" width="22" height="18" rx="4" fill="#30d158"/><text x="476" y="171" fill="#fff">C</text>
+      <rect x="490" y="158" width="22" height="18" rx="4" fill="#5e5ce6"/><text x="501" y="171" fill="#fff">B</text>
+      <rect x="515" y="158" width="22" height="18" rx="4" fill="#30d158"/><text x="526" y="171" fill="#fff">C</text>
+      <text x="450" y="204" fill="#8e8e93">frames of streams interleaved</text>
+      <rect x="390" y="216" width="22" height="18" rx="4" fill="#ff453a"/><text x="401" y="229" fill="#fff">✗</text>
+      <text x="420" y="229" fill="#ff9f0a" text-anchor="start">1 lost packet stalls all</text>
+    </g>
+    <rect x="335" y="250" width="230" height="30" rx="8" fill="#242426"/><text x="450" y="270" fill="#d1d1d6" font-size="12">TCP + TLS</text>
+    <g font-size="12" fill="#d1d1d6" text-anchor="start">
+      <text x="335" y="312">✓ Multiplexing: no app-level HOL</text>
+      <text x="335" y="334">✓ HPACK header compression</text>
+      <text x="335" y="356">✗ TCP still delivers in order:</text>
+      <text x="351" y="374">packet loss blocks every stream</text>
+    </g>
+
+    <!-- HTTP/3 -->
+    <rect x="600" y="90" width="270" height="330" rx="14" fill="#161618" stroke="#0a84ff"/>
+    <text x="735" y="118" fill="#f5f5f7" font-size="16" font-weight="600">HTTP/3</text>
+    <text x="735" y="138" fill="#8e8e93" font-size="11">QUIC over UDP · independent streams</text>
+    <g font-size="11">
+      <text x="630" y="170" fill="#8e8e93" text-anchor="start">A</text>
+      <rect x="660" y="158" width="22" height="18" rx="4" fill="#0a84ff"/><rect x="685" y="158" width="22" height="18" rx="4" fill="#ff453a"/><text x="696" y="171" fill="#fff">✗</text><text x="715" y="171" fill="#ff9f0a" text-anchor="start">only A waits</text>
+      <text x="630" y="196" fill="#8e8e93" text-anchor="start">B</text>
+      <rect x="660" y="184" width="22" height="18" rx="4" fill="#5e5ce6"/><rect x="685" y="184" width="22" height="18" rx="4" fill="#5e5ce6"/><rect x="710" y="184" width="22" height="18" rx="4" fill="#5e5ce6"/>
+      <text x="630" y="222" fill="#8e8e93" text-anchor="start">C</text>
+      <rect x="660" y="210" width="22" height="18" rx="4" fill="#30d158"/><rect x="685" y="210" width="22" height="18" rx="4" fill="#30d158"/>
+    </g>
+    <rect x="620" y="250" width="230" height="30" rx="8" fill="#0a84ff"/><text x="735" y="270" fill="#fff" font-size="12" font-weight="600">QUIC (TLS 1.3 built in) / UDP</text>
+    <g font-size="12" fill="#d1d1d6" text-anchor="start">
+      <text x="620" y="312">✓ Loss affects only its stream</text>
+      <text x="620" y="334">✓ 1-RTT setup (0-RTT on resume)</text>
+      <text x="620" y="356">✓ Connection survives Wi-Fi →</text>
+      <text x="636" y="374">4G switch (connection IDs)</text>
+    </g>
+  </g>
+
+  <g font-size="12" fill="#8e8e93" text-anchor="middle">
+    <text x="450" y="456">Setup cost before first request:  HTTP/1.1 &amp; 2 over TLS 1.3 = 2 RTT (TCP + TLS)  ·  HTTP/3 = 1 RTT</text>
+    <text x="450" y="480">At 250 ms RTT (India ↔ US), that 1 RTT saved is a quarter of a second on every new connection.</text>
+  </g>
+</svg>

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 540" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="900" height="540" rx="18" fill="#0f0f10"/>
+  <text x="450" y="44" text-anchor="middle" fill="#f5f5f7" font-size="22" font-weight="600">Network Layers &amp; Encapsulation</text>
+  <text x="450" y="68" text-anchor="middle" fill="#8e8e93" font-size="13">Each layer wraps the data from above in its own header, like envelopes inside envelopes</text>
+
+  <text x="40" y="104" fill="#8e8e93" font-size="11" letter-spacing="1.5">OSI (7)</text>
+  <text x="190" y="104" fill="#8e8e93" font-size="11" letter-spacing="1.5">TCP/IP (4)</text>
+  <text x="350" y="104" fill="#8e8e93" font-size="11" letter-spacing="1.5">PROTOCOLS</text>
+  <text x="560" y="104" fill="#8e8e93" font-size="11" letter-spacing="1.5">WHAT TRAVELS (PDU)</text>
+
+  <g font-size="12" fill="#f5f5f7">
+    <rect x="40" y="114" width="130" height="30" rx="6" fill="#242426"/><text x="105" y="134" text-anchor="middle">7 Application</text>
+    <rect x="40" y="148" width="130" height="30" rx="6" fill="#242426"/><text x="105" y="168" text-anchor="middle">6 Presentation</text>
+    <rect x="40" y="182" width="130" height="30" rx="6" fill="#242426"/><text x="105" y="202" text-anchor="middle">5 Session</text>
+    <rect x="40" y="226" width="130" height="58" rx="6" fill="#242426"/><text x="105" y="260" text-anchor="middle">4 Transport</text>
+    <rect x="40" y="298" width="130" height="58" rx="6" fill="#242426"/><text x="105" y="332" text-anchor="middle">3 Network</text>
+    <rect x="40" y="370" width="130" height="30" rx="6" fill="#242426"/><text x="105" y="390" text-anchor="middle">2 Data Link</text>
+    <rect x="40" y="404" width="130" height="30" rx="6" fill="#242426"/><text x="105" y="424" text-anchor="middle">1 Physical</text>
+  </g>
+  <g font-size="13" font-weight="600" text-anchor="middle">
+    <rect x="190" y="114" width="140" height="98" rx="8" fill="#0a84ff"/><text x="260" y="168" fill="#fff">Application</text>
+    <rect x="190" y="226" width="140" height="58" rx="8" fill="#3a8ef0"/><text x="260" y="260" fill="#fff">Transport</text>
+    <rect x="190" y="298" width="140" height="58" rx="8" fill="#636366"/><text x="260" y="332" fill="#fff">Internet</text>
+    <rect x="190" y="370" width="140" height="64" rx="8" fill="#aeaeb2"/><text x="260" y="407" fill="#0f0f10">Link</text>
+  </g>
+  <g font-size="12" fill="#d1d1d6">
+    <text x="350" y="160">HTTP · DNS · TLS · SSH</text><text x="350" y="178">WebSocket · gRPC</text>
+    <text x="350" y="260">TCP · UDP · QUIC</text>
+    <text x="350" y="332">IP (v4 / v6) · ICMP</text>
+    <text x="350" y="400">Ethernet · Wi-Fi</text><text x="350" y="418">fiber · copper · radio</text>
+  </g>
+
+  <!-- encapsulation stack -->
+  <g font-size="11" text-anchor="middle">
+    <rect x="740" y="146" width="120" height="34" rx="6" fill="#0a84ff"/><text x="800" y="167" fill="#fff" font-weight="600">Data</text>
+    <rect x="690" y="238" width="50" height="34" rx="6" fill="#3a8ef0"/><text x="715" y="259" fill="#fff">TCP</text>
+    <rect x="740" y="238" width="120" height="34" rx="6" fill="#0a84ff"/><text x="800" y="259" fill="#fff">Data</text>
+    <rect x="640" y="310" width="50" height="34" rx="6" fill="#636366"/><text x="665" y="331" fill="#fff">IP</text>
+    <rect x="690" y="310" width="50" height="34" rx="6" fill="#3a8ef0"/><text x="715" y="331" fill="#fff">TCP</text>
+    <rect x="740" y="310" width="120" height="34" rx="6" fill="#0a84ff"/><text x="800" y="331" fill="#fff">Data</text>
+    <rect x="570" y="384" width="70" height="34" rx="6" fill="#aeaeb2"/><text x="605" y="405" fill="#0f0f10">Eth hdr</text>
+    <rect x="640" y="384" width="50" height="34" rx="6" fill="#636366"/><text x="665" y="405" fill="#fff">IP</text>
+    <rect x="690" y="384" width="50" height="34" rx="6" fill="#3a8ef0"/><text x="715" y="405" fill="#fff">TCP</text>
+    <rect x="740" y="384" width="120" height="34" rx="6" fill="#0a84ff"/><text x="800" y="405" fill="#fff">Data</text>
+  </g>
+  <g font-size="11" fill="#8e8e93">
+    <text x="560" y="167">Message</text>
+    <text x="560" y="259">Segment</text>
+    <text x="560" y="331">Packet</text>
+    <text x="518" y="405">Frame</text>
+  </g>
+  <line x1="880" y1="150" x2="880" y2="414" stroke="#3a3a3c" stroke-width="2"/>
+  <polygon points="874,408 886,408 880,420" fill="#3a3a3c"/>
+
+  <text x="40" y="474" fill="#f5f5f7" font-size="13" font-weight="600">Rule of thumb</text>
+  <text x="40" y="496" fill="#d1d1d6" font-size="12">Sending wraps headers going down the stack. Receiving unwraps them going up. Routers look only up to layer 3 (IP),</text>
+  <text x="40" y="514" fill="#d1d1d6" font-size="12">switches up to layer 2 (MAC), and an L7 load balancer reads all the way into HTTP.</text>
+</svg>

@@ -477,6 +477,8 @@ Llama-3-8B at FP16:  2 × 32 × 8 × 128 × 2 B = 128 KB per token
 
 ---
 
+[Back to index](../) · [Networking](../networking/) ➡️
+
 ⭐ *If this helped you, star the repo.*
 
 </div>

@@ -15,7 +15,7 @@
 | # | Module | What you'll learn | Status |
 |---|---|---|---|
 | 01 | [**Operating Systems**](operating-systems/) | Kernel, cores & threads, caches, processes, scheduling, virtual memory, concurrency, I/O, plus RAM sizing for dev work and local LLMs | ✅ Ready |
-| 02 | Computer Networks | TCP/IP, DNS, HTTP/2/3, TLS, load balancing | 🔜 Planned |
+| 02 | [**Networking**](networking/) | Layers, IP & NAT, DNS, TCP/UDP, TLS, HTTP/1.1→3, SSE vs WebSocket, load balancers & CDNs, plus real latency and bandwidth numbers from India | ✅ Ready |
 | 03 | Databases | Indexes, transactions, isolation levels, replication | 🔜 Planned |
 | 04 | Data Structures & Algorithms | Complexity, core structures, patterns | 🔜 Planned |
 | 05 | Distributed Systems | CAP, consensus, queues, caching at scale | 🔜 Planned |
